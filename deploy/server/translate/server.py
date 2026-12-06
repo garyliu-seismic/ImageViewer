@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PyReader / ImageViewer translation proxy (POST /translate/v1/tr).
 
-Stdlib ThreadingHTTPServer on 127.0.0.1:8092. Receives one sentence (or short passage) plus a provider
+Stdlib ThreadingHTTPServer on 127.0.0.1:8093. Receives one sentence (or short passage) plus a provider
 choice ("qwen" | "deepseek"), forwards it to that LLM's OpenAI-compatible chat/completions endpoint with a
 FIXED server-side prompt, and returns the translation. Same auth style as the TTS / OCR proxies
 (Bearer token -> sha256 -> user table).
@@ -65,7 +65,7 @@ class Config:
     def __init__(self, **kw):
         e = os.environ.get
         self.host = e("TR_HOST", "127.0.0.1")
-        self.port = int(e("TR_PORT", "8092"))
+        self.port = int(e("TR_PORT", "8093"))
         self.data_dir = e("TR_DATA_DIR", "/var/lib/pyreader-translate")
         self.tokens_file = e("TR_TOKENS_FILE", "/etc/pyreader-translate/tokens.json")
         self.allowed_users = {u.strip() for u in e("TR_ALLOWED_USERS", "gary,qian").split(",") if u.strip()}
